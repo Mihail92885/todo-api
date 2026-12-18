@@ -1,48 +1,38 @@
 # Todo API
 
-
-REST API для управления задачами с JWT аутентификацией.
-
+REST API для управления задачами с JWT-аутентификацией, ролями пользователей, контейнеризацией в Docker и автотестами на pytest.
 
 ## Стек
 
 - FastAPI
-
 - PostgreSQL
-
-- JWT
-
-- Docker
-
+- JWT (access и refresh token)
+- Docker и Docker Compose
 - pytest
+- GitHub Actions
 
+## Функциональность
 
-## Функции
+- Регистрация и авторизация пользователей по JWT
+- Разделение ролей (`admin` / `user`)
+- Обновление сессии через `refresh token`
+- CRUD-операции для работы с задачами
+- Запуск сервисов в контейнерах Docker
+- Автоматическое тестирование на `pytest`
 
-- Регистрация и авторизация (JWT)
+## Быстрый запуск
 
-- Роли пользователей (admin/user)
+    docker-compose up --build -d
 
-- Refresh token
+После запуска документация Swagger доступна по адресу `http://localhost:8000/docs`.
 
-- CRUD задачи
+## Скриншоты
 
-- Контейнеризация Docker
+### Swagger-документация
+![Swagger-документация](swagger.png.png)
 
-- Тесты pytest
+### Фронтенд с задачами
+![Фронтенд с задачами](frontend.png.png)
 
-
-## Запуск
-
-```bash
-
-docker-compose up --build -d
-
-Документация:
-http://localhost:8000/docs
-
-
-    • Swagger документация
-    • Фронтенд с задачами
-    • Doсker контейнеры
-
+### Docker-контейнеры
+![Docker-контейнеры](docker.png.png)
